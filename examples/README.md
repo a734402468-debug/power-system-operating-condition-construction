@@ -4,11 +4,11 @@ These selected model outputs show how the requested electrical conditions were e
 
 ## Case 2: Load redistribution with one fixed load (T2)
 
-`T2_specification.json` retains the fixed load L1 in the reduction-group total. The resulting load settings and bus voltages are reported in the corresponding result tables.
+`T2_specification.json` uses `IEEE118_BASELINE_V1` for the reference state. It retains the fixed load L1 in the reduction-group total. The resulting load settings and bus voltages are reported in the corresponding result tables.
 
 ## Case 14: Reverse group redistribution with one fixed load (N-T2)
 
-The B and P input files contain the requirements, instructions, and syntax examples supplied to the two expression schemes, with record-identification fields omitted. The response files preserve the generated answers. B adds an equal-factor condition for L2 and L5 despite the requested free allocation, so it is rejected before numerical solution. P passes the checks. A subsequent [controlled comparison](../results/case14_equality_control.md) solved the accepted linked problem with and without the added equality. Both settings met the original electrical requirements; the equality changed the allocation and increased the sum of squared relative load changes by 5.91%.
+The B and P input files contain the requirements, instructions, and syntax examples supplied to the two expression schemes, with record identifiers and local project paths omitted. The response files preserve the generated answers. B adds an equal-factor condition for L2 and L5 despite the requested free allocation, so it is rejected before numerical solution. P passes the checks. A subsequent [controlled comparison](../results/case14_equality_control.md) solved the accepted linked problem with and without the added equality. Both settings met the original electrical requirements; the equality changed the allocation and increased the sum of squared relative load changes by 5.91%.
 
 ## Case 20: Generation adjustment and load growth for a voltage target (S-V)
 

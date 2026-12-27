@@ -1,6 +1,6 @@
 # Results and evaluation
 
-The [experimental setup](../experimental_setup.md) describes the calculation environment, model settings, and equipment labels. The tables retain the original identifiers. The following key maps them to the manuscript.
+The [experimental setup](../experimental_setup.md) describes the calculation environment, model settings, and equipment labels. The tables retain the original case identifiers. The following key maps them to the manuscript.
 
 | Cases | Identifiers | Study |
 |---|---|---|
@@ -27,11 +27,13 @@ The `case` or `task` column identifies the study. In equipment columns, L1 denot
 | `power_flow_settings.csv` | Recorded simulator options used for sensitivity preparation and power-flow verification |
 | [`numerical_precision.csv`](numerical_precision.csv), [`numerical_precision.md`](numerical_precision.md) | Fixed-candidate results at 1, 0.1, and 0.01 kVA nodal tolerances, including the original Case 12 boundary failure |
 | [`proportional_constraints.md`](proportional_constraints.md) | Equivalent proportional constraints and numerical assembly checks |
-| [`computational_costs.md`](computational_costs.md) | Generation usage and numerical calculation counts for the experiments listed here. The separate 16-request comparison is reported in the supplement. |
+| [`computational_costs.md`](computational_costs.md) | Generation usage and numerical calculation counts for the experiments listed here. Token counts for the separate 16-request comparison are in the [model inputs](../analysis/Formulations/Messages.jsonl). |
 
 ## Table notation
 
-In `paired_requirements.csv`, B denotes the basic form and P the linked form. In the loading tables, `H1` and `H2` identify the lower and higher targets. The suffixes `basic` and `voltage` distinguish the original and tighter voltage bands. E denotes the generated requirements, D the reference requirements and R the prescribed proportional allocation. In the separate transfer experiment in Table 9, R denotes the role-based form. The files for that experiment are in the [supplementary archive](../README.md#supplementary-material).
+In [paired_electrical_checks.csv](paired_electrical_checks.csv), the load keys in `actual` use the same L1–L6 codes as `objects`. They identify the IEEE 118-bus loads in [load_adjustments.csv](load_adjustments.csv). The stored values, residuals and acceptance decisions are unchanged.
+
+In `paired_requirements.csv`, B denotes the basic form and P the linked form. In the loading tables, `H1` and `H2` identify the lower and higher targets. The suffixes `basic` and `voltage` distinguish the original and tighter voltage bands. E denotes the generated requirements, D the reference requirements and R the prescribed proportional allocation. In the separate transfer experiment in Table 9, R denotes the role-based form. The files for that experiment are in the [transfer records](../analysis/Formulations/).
 
 `True` and `False` denote the recorded result of a check. `certified` denotes an accepted requirement specification; `passed` denotes successful physical verification. Empty cells indicate that a quantity was not reported or a stage was not reached. `no_candidate` means that the local numerical problem produced no candidate; it does not establish global AC infeasibility.
 

@@ -1,0 +1,40 @@
+Applying four allocation rules to the same transfer settings
+
+Run python allocation_comparison.py from the analysis directory. The script
+uses only the Python 3 standard library. It writes Allocation_comparison.csv
+in Allocations. Each row tests an unchanged source_configuration against
+one rule for the same case. A value of 1 in accepted denotes a pass.
+
+The first letter refers to sending loads and the second to receiving
+loads. F permits independent factors. P requires the largest and smallest
+factors on that side to differ by at most 2e-7. PP applies this limit to
+each side separately. The script divides P_read_MW by P0_MW for each
+adjustable load in Load_settings.csv and checks the groups and ranges
+against Physical_configurations.csv. Every test also requires the source
+record to pass common_conditions_pass, which includes the AC checks.
+
+Cases 1–4 and 13–15 provide 26 settings. In Case 4 the local PF and PP
+problems were infeasible. These rules can still be tested against the FF
+and FP settings. The 104 rows reuse 26 AC records and share cases and
+constraints. The counts describe dependent checks. No new power flows
+were run.
+
+The comparison column identifies three groups.
+
+own         All 26 settings passed the rule used to obtain them.
+cross       All 24 results in Cross_acceptance.csv were reproduced from
+            18 settings. The 12 PF and FP settings failed the opposite
+            rule. Six PP settings each passed both single-side rules.
+additional  Of the 54 remaining checks, 19 passed and 35 failed.
+
+In total, 57 checks passed and 47 failed. The numbers passing FF, PF, FP
+and PP were 26, 12, 13 and 6, respectively. Excluding the own-rule checks
+leaves 31 passes and 47 failures in 78 comparisons.
+
+Case 14
+
+J is the sum of (factor_set - 1) squared over individual loads. Switching
+from FF to PF gave J(PF)/J(FF) = 1.0591003518, an increase of 5.91%.
+PF shifted 22.079 kW of the requested reduction from L5 to L2. This
+difference uses P_set_MW. The corresponding changes in simulator readback
+were -22.078 kW at L2 and +22.079 kW at L5.

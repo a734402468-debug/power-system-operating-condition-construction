@@ -1,5 +1,5 @@
 {
-  "baseline_state": "CG_BASELINE_V1",
+  "baseline_state": "IEEE118_BASELINE_V1",
   "variables": {
     "objects": [
       "L2",
@@ -68,7 +68,7 @@
       ],
       "target": {
         "op": "baseline_sum",
-        "state": "CG_BASELINE_V1",
+        "state": "IEEE118_BASELINE_V1",
         "quantity": "plini",
         "objects": [
           "L1",
@@ -97,7 +97,7 @@
         "L5",
         "L6"
       ],
-      "state": "CG_BASELINE_V1",
+      "state": "IEEE118_BASELINE_V1",
       "policy": "each_baseline_ratio",
       "accuracy": "QP_RESIDUAL_V1",
       "stages": [
@@ -112,7 +112,7 @@
       "objects": [
         "L1"
       ],
-      "state": "CG_BASELINE_V1",
+      "state": "IEEE118_BASELINE_V1",
       "fields": [
         "plini",
         "qlini"

@@ -1,0 +1,11 @@
+case,case_key,form,input_tokens,output_tokens,total_tokens
+13,N-T1,basic,6892,2625,9517
+13,N-T1,linked,7031,1063,8094
+15,N-T3,basic,6892,2609,9501
+15,N-T3,linked,7031,1046,8077
+16,N-V1,basic,5253,1541,6794
+16,N-V1,linked,3966,764,4730
+17,N-V2,basic,5252,1547,6799
+17,N-V2,linked,3965,708,4673
+18,N-V3,basic,5249,1542,6791
+18,N-V3,linked,3962,709,4671

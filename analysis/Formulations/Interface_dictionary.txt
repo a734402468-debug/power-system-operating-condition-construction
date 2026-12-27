@@ -1,0 +1,90 @@
+Load-transfer formulations and first responses
+
+Data and design
+
+Join Transfer_requests.csv (16 requests) and Interface_responses.csv
+(48 first responses) on request_id. Transfer_pairs.csv groups the 14
+single-side requests by article case number and interface. The two
+Case 3 stage requests are separate. Files use comma-separated UTF-8.
+Space-separated load identifiers are local to a grid. The last three
+request fields contain JSON maps of [P0, Q0] in MW and Mvar, reference
+bus voltages in p.u. and inclusive [lower, upper] limits in p.u.
+
+Each request used the same Chinese task text and data across S, T and R.
+DeepSeek-V4-Pro received each in a fresh context without feedback, with
+temperature 0, top-p 1, thinking disabled and a 4096-token output limit.
+call_order gives the sequence. English request fields encode the scoring
+conditions. response_text preserves the visible answer, including syntax
+errors. After CSV decoding, replace each literal backslash followed by n
+with a newline to recover the original text.
+
+Engineering requirements and response fields
+
+first_group marks the group mentioned first. X and Y name the full groups.
+L and V denote all listed loads and buses. U denotes the response's vars
+and Z the remaining loads. The aliases x and y denote the intersections
+of X and Y with U. Explicit lists of unique identifiers are equivalent.
+
+Stages are baseline (reference r0), accepted (all accepted states including
+the final one), final (final state alone) and both (baseline and accepted).
+
+C1_transfer. At the final state the sending group loses target_MW and the
+receiving group gains that amount. Each includes its fixed members. S uses
+two rows [group, signed amount, stage] with -d and +d. T and R use one
+record with fields from, to, qty and at, where qty refers to d.
+
+amount_expression records d. A number is in MW, [number, "kW"] converts
+to MW and ["ratio", fraction, group] multiplies the fraction by the group's
+reference active demand. interpreted_MW is unavailable for invalid JSON or
+an explicit [number, "MW"] pair in the original syntax. The comparison
+allows two floating-point spacings at the target, independently of AC checks.
+
+C2_sharing. The letters in PF, FP and PP refer to sending and receiving
+in that order. P (same) requires equal absolute multipliers among adjustable
+members at sharing_stage. F (free) adds no equality at any stage. PP allows
+a separate multiplier on each side. S and T use rows [members, mode, stage].
+R uses [mode, stage] under each role from and to. Resolve membership using
+the response's transfer groups and vars.
+
+C3 to C7 apply at both baseline and accepted states.
+
+C3_total. total = [L, both, P_SUM_V1] preserves the listed active input
+sum. Apply sum_tolerance_MW separately to the sum and each transfer side.
+C4_PQ. ratio = [L, PQ, both] scales each load's P0 and Q0 together.
+QP_tolerance_Mvar bounds the absolute residual Q - (Q0/P0)P.
+C5_bounds_fixed. bounds = [U, 0.99, 1.02, both] limits each multiplier.
+Each fixed row [members, PQ, both] retains both inputs exactly. Fixed
+members also satisfy the multiplier bounds. The readback tolerance is
+1e-7 per multiplier and the permitted range within a sharing group is 2e-7.
+C6_voltage. Each voltage row gives [buses, abs, lower, upper, both] or
+[buses, band, half-width, both] about each bus's own reference. No extra
+margin applies.
+C7_retained. keep = [items, both] retains other inputs, topology, equipment
+types, controls and flow settings. Add refLimits when reference_generator_limits
+is 1.
+
+Reconstructing the comparisons
+
+1 denotes success, 0 failure, U an unresolved relation and NA an inapplicable
+or unavailable value. A conjunction fails on any definite error, passes if
+all terms pass and otherwise remains unresolved. core combines base (r0),
+precision (card), adjustable (vars), C1 and C2. Unreadable noncore fields
+leave readable core relations assessable.
+
+json_readable checks JSON syntax. format_valid checks the field structure,
+units and labels. format_issues identifies deviations. complete requires
+valid format and all specification checks. Post hoc, complete_D1 removes
+one extra array enclosing a single record in total, ratio or bounds wherever
+present. complete_D2 also accepts [number, "MW"]. Neither changes completion.
+
+completion requires an original complete specification and a matching
+accepted AC result. Exclude C04_PF only from this denominator because
+reference_candidate is zero. AC_record identifies the case and final
+allocation. Both stage requests share C03_PP. test_state_outcome must
+also match test_state_required for these requests. A nonfinal Case 4
+setting satisfies the common Case 3 conditions but has multiplier ranges
+of 0.007234 and 0.005413 under the Case 3 grouping. It is admissible under
+PP_final and excluded under PP_accepted.
+
+Each both_ field applies the conjunction to PF and FP for the named outcome.
+The primary comparison uses both_core for R and T across seven transfers.

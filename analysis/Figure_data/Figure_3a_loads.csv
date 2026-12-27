@@ -1,0 +1,7 @@
+case,group,side,load,input_status,delta_P_read_MW
+2,A,sending,L1,fixed,0.0
+2,A,sending,L2,adjustable,-0.18889617919921875
+2,A,sending,L3,adjustable,-0.011103153228759766
+2,B,receiving,L4,adjustable,0.03866386413574219
+2,B,receiving,L5,adjustable,0.09611129760742188
+2,B,receiving,L6,adjustable,0.06522560119628906

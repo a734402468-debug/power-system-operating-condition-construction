@@ -1,6 +1,6 @@
 # N-T2: basic expression input
 
-Extract from the recorded input. Record-identification fields are omitted and JSON is indented for readability; electrical requirements, supplied numerical values, instructions, and syntax examples are retained. The two forms use different instructions and examples, as described in the [paired comparison](../results/README.md#requirement-checks).
+The excerpt omits record identifiers and local project paths. The original task, numerical inputs, instructions and syntax examples are retained.
 
 ## System message
 
@@ -133,8 +133,6 @@ Return one compact JSON object using the supplied method contract and independen
     "state_id": "base_v1",
     "kind": "archived_original_baseline",
     "version": 1,
-    "project_path": "\\MSI.IntUser\\PCL_Redistrib_261011_105851.IntPrj",
-    "study_case_path": "\\MSI.IntUser\\PCL_Redistrib_261011_105851.IntPrj\\研究案例.IntPrjfolder\\研究案例.IntCase",
     "quantities": {
       "L1": {
         "qlini": 18.0,

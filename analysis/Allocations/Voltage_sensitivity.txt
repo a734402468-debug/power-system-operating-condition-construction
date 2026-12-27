@@ -1,0 +1,48 @@
+Allocation and voltage sensitivity
+
+From the analysis directory, run python physical_sensitivity.py. Python 3.8
+or later with the standard library suffices. The script uses the extrema
+in Figure_5/allocation_voltage.csv. Run Figure_5/allocation_voltage.py first
+to recompute those extrema from the regional response coefficients.
+
+Transfer_splits.csv gives the factors minimizing the sum of squared factor
+changes at the exact signed transfer, omitting network constraints. For a
+signed change D, each adjustable factor changes by D P_i / sum(P_j^2) under
+free allocation or by D / sum(P_j) under proportional sharing. The sums use
+only adjustable loads on that side at reference demand. Fixed factors equal
+one. The difference is the largest absolute departure from factor_set in
+Load_settings.csv. A blank indicates an absent load, no local candidate for
+comparison or a prediction outside Case 4. The Case 4 voltage changes are
+local predictions for these analytical splits. No AC response is inferred.
+
+Voltage_intervals.csv gives the range of symmetric Bus 1 half-widths that
+preserves the local feasibility of each rule at 20, in units of 1e-6 p.u.
+The left endpoint is the largest threshold among feasible rules. The right
+endpoint is the smallest threshold among infeasible rules, excluding those
+infeasible even without the Bus 1 band. The left endpoint belongs to the
+interval and the right endpoint does not. Reallocation is allowed. The
+fixed AC column gives the smallest half-width covering the stored voltage
+changes of all accepted points in that row at 1 kVA. The last two columns
+repeat these two comparisons at 19 with all other requirements unchanged.
+No AC calculations for reallocated settings at 19 are implied.
+
+Voltage_margins.csv covers the eight accepted settings at 1 kVA. Margins
+are distances to the nearer bound in p.u. for Bus 1 and in percentage
+points for loading. NA denotes no loading target. Only Lower_free and
+Higher_free have observations at tighter nodal tolerances.
+
+Voltage_repeats.csv uses the ten Bus 1 observations from
+Study/numerical_precision.csv. The original band stays fixed in absolute
+voltage. The paired band keeps the same width and moves its centre to the
+reference solved at the candidate's nodal tolerance. Repeat numbers index
+initializations within a tolerance. These comparisons use archived values
+and leave the original acceptance decisions unchanged.
+
+For Case 4, the script starts at the nominal transfer with one factor
+per side. Holding both group totals fixed, it divides the excess rise
+above the voltage limit by the effect of exchanging one MW between
+the two loads on a side. For the sending side, L1 increases and L3
+decreases relative to the proportional split. The resulting settings
+match C04_FP. On the receiving side, L2 would increase and L4 decrease.
+The factor bounds alone exclude the required change on that side.
+The interval calculations above allow the original transfer tolerances.

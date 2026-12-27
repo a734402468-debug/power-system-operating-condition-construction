@@ -1,0 +1,71 @@
+Transfer requests and the core comparison
+
+Run python3 core_audit.py in this directory with Python 3.9 or later.
+Use python3 core_audit.py --details for CSV output, one row per response.
+The script uses the standard library and writes only to standard output.
+
+The script joins the original answers in Interface_responses.csv to the
+corresponding prompts in Messages.jsonl by call_order. It checks request
+and form identifiers, agreement of the three task cards and consistency
+of the load data, group membership and adjustment permissions with
+Transfer_requests.csv. The English request fields supply the reference
+rules. The script recalculates the core fields from response_text, then
+checks them against the archived response and Transfer_pairs.csv records.
+It covers the constructions observed here. It does not repair invalid JSON
+or evaluate the remaining specification fields, the solver or AC results.
+
+Original comparison
+
+A 1 denotes agreement, 0 a definite error and U an unresolved relation.
+A definite error takes precedence over U in a conjunction. Each core
+requires the reference state, precision card, adjustable set, transfer
+(C1) and sharing (C2) to agree. A pair requires both PF and FP to pass.
+The two PP requests enter the separate sharing-stage check. Triples give
+counts in the order 1/0/U.
+
+C1 checks both complete groups, the signs, the shared quantity and the
+final stage. A ratio multiplies the reference active demand of the named
+set, including any fixed members. The comparison allows two floating-point
+spacings at the target. An explicit [number, "MW"] is unresolved under
+the original syntax. Of 16 responses per form, S, T and R yielded 13, 15
+and 16 readable objects. All 44 specified the correct groups, direction
+and transfer stage. The 0, 5 and 8 incorrect amounts, respectively, all
+used ratios. The 3, 4 and 1 explicit MW amounts all match the targets
+under M below. Four unreadable responses remain U in every comparison.
+
+C2 compares the allocation declarations as a multiset against one rule
+per adjustable group. The stage matters for same. A free row adds no
+equality, so its stage label is immaterial. An unknown mode leaves C2
+unresolved. Under the original comparison a surplus declaration or a
+different member set is a discrepancy even when the equations might
+be equivalent. For R the stated role selects the intersection of its
+transfer group with the response variables.
+
+Post hoc interpretations
+
+M accepts [number, "MW"] as a value in MW. It changes no other rule.
+The original pair triples for S, T and R are 3/0/4, 0/6/1 and 1/6/0.
+With M alone they become 4/0/3, 1/6/0 and 1/6/0. T passes Case 3 and
+R passes Case 1. This check is separate from the complete_D1 and
+complete_D2 columns, which also concern the format of noncore fields.
+
+E drops a free declaration when a same declaration applies to precisely
+the same members. This interpretation keeps every stated equality.
+In C02_FP/T the two rows for x are same at final and free at accepted.
+If free adds no equation, x retains the required final equality and is
+otherwise unrestricted. Case 2 then passes both variants. The same
+rule changes C2 in C13_PF/T and C14_FP/T, where wrong amounts still
+fail the core. C02_FP/T also has a separate keep format error.
+
+F removes from free declarations only members absent from vars and
+explicitly fixed in both P and Q at baseline and accepted states.
+In C15_PF/T the declared Y includes L6. Excluding that fixed load from
+allocation leaves L3 and L4. L6 still counts in the transfer total.
+F alone leaves the core unresolved because [0.2, "MW"] needs M.
+
+The script reports all combinations. With MEF, T passes Cases 2, 3 and
+15. These readings leave the archived scores and completions unchanged.
+In the detailed output, core is the original conjunction. M, E, F and
+their combinations are alternative core results. MW_if_M is the amount
+in MW under M and amount_if_M checks it against the target. C2_E and
+C2_F isolate the two sharing interpretations.

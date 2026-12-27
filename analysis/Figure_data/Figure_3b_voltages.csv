@@ -1,0 +1,3 @@
+case,bus,role,lower_1e-4_pu,upper_1e-4_pu,AC_delta_U_1e-4_pu
+7,1,target,-1.5,-1,-1.0004056171575293
+7,2,retained band,-2,2,-1.0701894572029413

@@ -1,0 +1,71 @@
+Load allocation and operating points
+
+All tables use comma-separated UTF-8. The key configuration matches
+AC_record in Interface_responses.csv. Load and bus labels are local to
+each system. NA means inapplicable or unobserved, 1 means yes and 0 no.
+Power, voltage and current use MW, Mvar, p.u. and kA as marked.
+
+Physical_configurations.csv
+
+Seven transfer cases have four allocations each. In C01 through C04
+and C13 through C15, the suffix gives the sending and receiving rules,
+in that order. F leaves the adjustable factors independent. P requires
+a common factor within that side. The two sides of PP have separate
+factors. Lower and Higher are two target intervals for the same line.
+Each has one free allocation and six choices of a single pair sharing a
+factor. For example, Lower_13 links L1 and L3.
+
+Load lists use spaces. A vertical bar separates groups in equal_factors.
+independent_factors counts adjustable factors after imposing the sharing
+rule and before imposing power sums. Each group includes fixed members
+in its total. The sending and receiving changes must equal -target_MW
+and +target_MW, respectively. sum_tolerance_MW applies separately to
+these changes and to the change in total active demand, whose target is
+zero. J sums (factor_set - 1)^2 over individual loads.
+
+Of the 42 local problems, 32 yielded candidates with AC records. AC_source
+identifies 23 new evaluations and 9 archived observations with matching
+settings. The other ten local models were infeasible and have no AC result.
+AC_pass includes the sharing rule. common_conditions_pass covers the
+remaining input and electrical criteria, convergence, unchanged network
+and control settings, and restoration of the reference operating point.
+
+reference_P_MW and reference_Q_Mvar give the reference generator output
+at the candidate point on the IEEE 118-bus system. The physical checks
+use [0,1000] MW and [-67,200] Mvar. The separate request-table flag denotes
+an explicit requirement to include this check in the generated specification.
+Line loading in percent is 100 times the larger terminal current magnitude
+divided by line_rating_kA. line_margin_pp gives the distance to the nearer
+bound in percentage points.
+
+Load_settings.csv
+
+For each of 32 records, P0 and Q0 are the reference load inputs. The set
+values scale both by factor_set. The read values are simulator inputs.
+Each readback must agree with the requested value to within
+1e-6 + 1e-6 times its absolute magnitude in the stated units. Fixed inputs
+retain their original values. factor_read = P_read / P0 lies in [0.99,1.02]
+with tolerance 1e-7. Q_residual_Mvar = Q_read - Q0 times factor_read.
+The largest absolute residual must be within QP_tolerance_Mvar.
+
+equal_factor_group identifies loads that share a factor, locally within
+each configuration. range_sending and range_receiving in the configuration
+table are the largest minus the smallest factor_read on each side among
+adjustable loads. max_equal_factor_range is the largest such range across
+groups required to share a factor. Each required range must be at most 2e-7.
+
+Bus_voltages.csv
+
+V1 denotes the first monitored bus (B1 in the regional grid). predicted_pu
+is the local prediction. change_pu equals AC_pu minus reference_pu.
+margin_pu is the smaller distance from the AC result to its two inclusive
+bounds. min_voltage_margin_pu is the smallest margin across monitored buses.
+
+Cross_acceptance.csv
+
+Six cases with PF, FP and PP records support 24 post hoc comparisons.
+Each row applies the tested_configuration requirements to the unchanged
+source_configuration readback. The 12 PF and FP points each face the opposite
+rule. Each of six PP points faces both single-side rules. The 18 source
+records are a subset of the 32 AC records. accepted requires both the
+common conditions and tested_range no greater than range_limit.

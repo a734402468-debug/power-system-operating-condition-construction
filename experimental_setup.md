@@ -2,7 +2,7 @@
 
 ## Test systems and calculation environment
 
-The test systems are the IEEE 118-bus system and a real-world sending-end regional power system in Northwest China. The regional model has 200 in-service buses and 33 loads. Six loads in the IEEE system and four in the regional system are selected for adjustment.
+The study uses six loads in the IEEE 118-bus system and four in a regional transmission grid. The regional data describe the selected devices and their local responses. Site names, network connectivity and project identifiers are omitted.
 
 DIgSILENT PowerFactory 2025 SP2 and Python 3.11.4 provide the environment for power-system modelling, implementation, and simulation. The load-flow options are provided in [power_flow_settings.csv](results/power_flow_settings.csv).
 
@@ -46,7 +46,7 @@ A common factor specified by the study is a hard equality. The within-group tole
 
 ## Equipment labels
 
-Regional loads are labelled L1–L4, monitored buses Bus 1–Bus 4 (V1–V4 in the data), and the two target lines Line 1 and Line 2 (E1 and E2). G1 and G2 denote generator elements, and BAL denotes the balancing source. G1 retains constant-reactive-power control and G2 retains voltage control. IEEE 118-bus identifiers follow the benchmark.
+Regional loads are labelled L1–L4, monitored buses Bus 1–Bus 4 (V1–V4 in the data), and the two target lines Line 1 and Line 2 (E1 and E2). E3 identifies an additional line monitored in the generation–load cases. G1 and G2 denote generator elements, and BAL denotes the balancing source. G1 retains constant-reactive-power control and G2 retains voltage control. IEEE 118-bus identifiers follow the benchmark.
 
 ## Language-model configurations
 
