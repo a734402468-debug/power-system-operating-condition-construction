@@ -31,7 +31,7 @@ The generation–load cases use two non-slack generator elements, each represent
 
 Load sensitivities use separate factor perturbations of 0.005 from the reference condition, scaling active and reactive inputs together. The generation–load cases also use 0.5 MW per-machine perturbations for G1 and G2. The mixed adjustment scales are 0.02 for load factors and 2 MW per machine for generator settings. These response coefficients and scales remain fixed during candidate calculation and the single numerical correction in Case 19.
 
-The original node-equation convergence tolerance is 1 kVA; the model-equation tolerance is approximately 0.1%. The [numerical-precision check](results/numerical_precision.md) also evaluates nodal tolerances of 0.1 and 0.01 kVA. These convergence settings are separate from the task acceptance tolerances below.
+The original node-equation convergence tolerance is 1 kVA; the model-equation tolerance is approximately 0.1%. The [precision study](results/numerical_precision.md) repeats the power flow at 0.1 and 0.01 kVA for five fixed candidates. These are the two line-loading solutions with free allocation and a tight voltage band, the Case 12 candidate and the initial and corrected candidates in Case 19. These convergence settings are separate from the task acceptance tolerances below.
 
 | Acceptance quantity | IEEE 118-bus system | Regional system |
 |---|---:|---:|
@@ -42,7 +42,7 @@ The original node-equation convergence tolerance is 1 kVA; the model-equation to
 
 Fixed inputs are checked against their exact reference values. Voltage and line-loading bounds have no additional endpoint allowance. Each transfer side and the retained total are checked separately. The input-storage allowances are already included in these tolerances, and results are checked before presentation rounding.
 
-The proportional-group condition in Eq. (16), its normalized linear form, and constraint-assembly checks are described in [Proportional-group constraints](results/proportional_constraints.md).
+A common factor specified by the study is a hard equality. The within-group tolerance in the table applies to the factors read back from PowerFactory. [Proportional sharing](results/proportional_constraints.md) describes the separate case in which the study permits a spread in the commanded factors (Eq. (12)).
 
 ## Equipment labels
 
@@ -56,7 +56,7 @@ Each task starts independently. The prompt requests a JSON specification, withou
 
 ## Case schedule and evaluation
 
-The researchers prepare a task-specific checking specification during task design, recording equipment, adjustable variables, input relationships, bounds, tolerances, and applicable states. Generated specifications are compared with this reference before numerical solution. Candidate settings are calculated from the accepted generated constraints.
+Each case has a reference specification prepared during task design. It records the equipment, adjustable variables, input relationships, bounds, tolerances and applicable states. The reference serves to check the generated constraints before solution. The solver uses the accepted constraints to compute the device settings.
 
 Cases 1–12 form the main comparison. Cases 2, 7, and 11 each have three runs per model, including the main run. These cases allow at most one specification revision using the prescribed diagnostic feedback and one AC trial for an accepted specification.
 

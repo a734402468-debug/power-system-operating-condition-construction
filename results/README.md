@@ -1,6 +1,19 @@
 # Results and evaluation
 
-The [experimental setup](../experimental_setup.md) describes the calculation environment, model settings, and equipment labels. These CSV files are reported result tables; their display names follow the paper, while archived case and object identifiers are retained for cross-referencing.
+The [experimental setup](../experimental_setup.md) describes the calculation environment, model settings, and equipment labels. The tables retain the original identifiers. The following key maps them to the manuscript.
+
+| Cases | Identifiers | Study |
+|---|---|---|
+| 1–4 | `T1`–`T4` | Load transfer |
+| 5–8 | `V1`–`V4` | Voltage reduction by load growth |
+| 9–12 | `L1`–`L4` | Increased line loading |
+| 13–15 | `N-T1`–`N-T3` | Transfer with revised groups or fixed members |
+| 16–18 | `N-V1`–`N-V3` | Load growth with voltage limits |
+| 19–21 | `S-T`, `S-V`, `S-L` | Joint adjustment of generation and load |
+
+The `case` or `task` column identifies the study. In equipment columns, L1 denotes a load and V1 a monitored bus.
+
+## Files
 
 | Files | Content |
 |---|---|
@@ -14,19 +27,21 @@ The [experimental setup](../experimental_setup.md) describes the calculation env
 | `power_flow_settings.csv` | Recorded simulator options used for sensitivity preparation and power-flow verification |
 | [`numerical_precision.csv`](numerical_precision.csv), [`numerical_precision.md`](numerical_precision.md) | Fixed-candidate results at 1, 0.1, and 0.01 kVA nodal tolerances, including the original Case 12 boundary failure |
 | [`proportional_constraints.md`](proportional_constraints.md) | Equivalent proportional constraints and numerical assembly checks |
-| [`computational_costs.md`](computational_costs.md) | Generation usage and numerical calculation counts |
+| [`computational_costs.md`](computational_costs.md) | Generation usage and numerical calculation counts for the experiments listed here. The separate 16-request comparison is reported in the supplement. |
 
 ## Table notation
 
-B denotes basic constraints and P linked requirements. In the load-allocation comparison, E denotes generated requirements, D the reference requirements, and R the prescribed proportional patterns. `H1` and `H2` identify the two loading targets; `basic` and `voltage` identify the basic and tighter voltage conditions, respectively. Archived case identifiers are retained in the filenames and tables to connect these records with the original task inputs.
+In `paired_requirements.csv`, B denotes the basic form and P the linked form. In the loading tables, `H1` and `H2` identify the lower and higher targets. The suffixes `basic` and `voltage` distinguish the original and tighter voltage bands. E denotes the generated requirements, D the reference requirements and R the prescribed proportional allocation. In the separate transfer experiment in Table 9, R denotes the role-based form. The files for that experiment are in the [supplementary archive](../README.md#supplementary-material).
 
 `True` and `False` denote the recorded result of a check. `certified` denotes an accepted requirement specification; `passed` denotes successful physical verification. Empty cells indicate that a quantity was not reported or a stage was not reached. `no_candidate` means that the local numerical problem produced no candidate; it does not establish global AC infeasibility.
 
 ## Requirement checks
 
+For Table 3, group [model_comparison.csv](model_comparison.csv) by `model`. Count `first_requirements=certified` for formulation fidelity, `first_completion=True` for a verified first candidate from an accepted formulation and `final_completion=True` for completion after any permitted revision. Across the four models these counts are 28, 26 and 29 out of 48. Run 1 in [repeated_runs.csv](repeated_runs.csv) is already included.
+
 In `paired_requirements.csv`, `automatic_semantic` preserves the original automated score, while `semantic` includes an additional equivalence check before numerical construction. This check compares normalized generated and reference constraints under the existing equivalence rules. For the six load-growth responses, loads already required to remain fixed retain their reference Q/P when both active and reactive inputs are fixed. Recognizing this implication under the prescribed tolerances accounts for the differences between the two columns. The generated answers were unchanged.
 
-Case 20 (S-V) failed the requirement check and did not proceed to numerical adjustment or AC verification.
+In [generation_load_results.csv](generation_load_results.csv), `first_physical` records the first candidate that reached AC verification. In Case 19 the first candidate missed the flow target and a numerical correction brought it within bounds. Case 20 failed the requirement check before a candidate was calculated. In Case 21 the specification was revised once before the first candidate was calculated, so `first_physical=passed` refers to the revised formulation.
 
 ## Physical observations and token counts
 
