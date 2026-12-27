@@ -1,4 +1,4 @@
-# Preserving study-specific adjustment rules in LLM-assisted construction of power system operating points
+# Faithful construction of power system operating conditions from natural language study requirements
 
 This repository contains study requirements, selected model responses and power-flow results for the IEEE 118-bus system and a regional transmission grid. Regional equipment labels are local to the study.
 
