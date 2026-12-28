@@ -2,13 +2,13 @@
 
 ## Test systems and calculation environment
 
-The study uses six loads in the IEEE 118-bus system and four in a regional transmission grid. The regional data describe the selected devices and their local responses. Site names, network connectivity and project identifiers are omitted.
+The study uses six loads in a modified IEEE 118-bus system and four in a regional transmission grid. The regional data describe the selected devices and their local responses. Site names, network connectivity and project identifiers are omitted.
 
-DIgSILENT PowerFactory 2025 SP2 and Python 3.11.4 provide the environment for power-system modelling, implementation, and simulation. The load-flow options are provided in [power_flow_settings.csv](results/power_flow_settings.csv).
+The study used Python 3.11.4 and DIgSILENT PowerFactory. Calculations of individual adjustment limits and voltage response across reference conditions used 2025 SP2. The 42 allocation configurations and the five-candidate numerical precision study used 15.2.10.0. Within each comparison, the two allocation rules used the same version and calculation settings. The load-flow options are provided in [power_flow_settings.csv](results/power_flow_settings.csv).
 
 ## Reference inputs and adjustment bounds
 
-The following reference load inputs are rounded for display. Calculations and acceptance checks use the stored values at full precision. Load identifiers are local to each network.
+L1–L6 in the IEEE study model are connected to buses 100–105. The active demands differ from those in the original IEEE data. The following reference load inputs are rounded for display. Calculations and acceptance checks use the stored values at full precision. Load identifiers are local to each network.
 
 | System | Load | Active input (MW) | Reactive input (Mvar) |
 |---|---|---:|---:|
@@ -50,7 +50,7 @@ Regional loads are labelled L1–L4, monitored buses Bus 1–Bus 4 (V1–V4 in t
 
 ## Language-model configurations
 
-DeepSeek-V4-Pro is the primary model. Cases 1–12 also use Qwen3.5-122B-A10B, Qwen3.5-35B-A3B, and GPT-6.1-SOL. All four models are accessed through APIs. All four model configurations use a 4096-token output limit. DeepSeek and both Qwen configurations use temperature 0, top-p 1, and disabled reasoning; GPT-6.1-SOL uses medium reasoning effort, with reasoning tokens counted toward the output limit.
+DeepSeek-V4-Pro is the primary model. Cases 1–12 also use Qwen3.5-122B-A10B, Qwen3.5-35B-A3B, and GPT-6.1-SOL. All four models were accessed through APIs. Cases 1–12 used SiliconFlow for DeepSeek. The 16 transfer requests in Table 8 used the DeepSeek API. All four model configurations use a 4096-token output limit. DeepSeek and both Qwen configurations use temperature 0, top-p 1, and disabled reasoning; GPT-6.1-SOL uses medium reasoning effort, with reasoning tokens counted toward the output limit.
 
 Each task starts independently. The prompt requests a JSON specification, without an API-enforced JSON schema. Checking references are withheld from model generation and revision feedback. All configurations use the same equipment data, response coefficients, adjustment procedure, and AC acceptance criteria.
 

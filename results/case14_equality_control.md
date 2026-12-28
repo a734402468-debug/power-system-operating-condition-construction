@@ -4,7 +4,7 @@ The [study request](../requirements/paired_cases.md#case-14-reverse-group-redist
 
 ## Allocation comparison
 
-To isolate the effect of this equality, the two calculations in Table 8 start from the accepted linked formulation. Column A uses the original constraints. Column B adds only $\alpha_2=\alpha_5$. These letters identify the columns in the [load data](case14_load_adjustments.csv). Both solutions attain the nominal transfer.
+To isolate the effect of this equality, the two calculations in Section 5.5 start from the accepted linked formulation. Column A uses the original constraints. Column B adds only $\alpha_2=\alpha_5$. These letters identify the columns in the [load data](case14_load_adjustments.csv). Both solutions attain the nominal transfer.
 
 | Quantity | A · Free allocation | B · Equal factors for L2 and L5 |
 |---|---:|---:|
@@ -13,7 +13,7 @@ To isolate the effect of this equality, the two calculations in Table 8 start fr
 | Sum of squared relative load changes | 2.6229843705 × 10⁻⁵ | 2.7780036697 × 10⁻⁵ |
 | Original electrical requirements | Passed | Passed |
 
-For each column, sum the squared deviations of the six commanded factors from one. Multiplying the two sums by $10^6$ gives 26.230 and 27.780 as reported in Table 8. The relative increase calculated from the unrounded sums is 5.91%. The extra constraint shifts 22.079 kW of the scheduled reduction from L5 to L2. The other four factors are unchanged.
+For each column, sum the squared deviations of the six commanded factors from one. Multiplying the two sums by $10^6$ gives 26.230 and 27.780 as reported in Section 5.5. The relative increase calculated from the unrounded sums is 5.91%. The extra constraint shifts 22.079 kW of the scheduled reduction from L5 to L2. The other four factors are unchanged.
 
 The inputs for A match those of the original linked solution, so A uses the same AC result. B required a new power flow. The commanded factors for L2 and L5 in B are equal, and the factors recovered from the stored inputs differ by $3.20\times10^{-8}$. Restoring the original inputs and calculation settings reproduced the recorded reference results. Table 7 counts the original formulations. The basic form completed five of the six cases and the linked form completed all six.
 

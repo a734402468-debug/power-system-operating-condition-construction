@@ -33,13 +33,13 @@ The `case` or `task` column identifies the study. In equipment columns, L1 denot
 
 In [paired_electrical_checks.csv](paired_electrical_checks.csv), the load keys in `actual` use the same L1–L6 codes as `objects`. They identify the IEEE 118-bus loads in [load_adjustments.csv](load_adjustments.csv). The stored values, residuals and acceptance decisions are unchanged.
 
-In `paired_requirements.csv`, B denotes the basic form and P the linked form. In the loading tables, `H1` and `H2` identify the lower and higher targets. The suffixes `basic` and `voltage` distinguish the original and tighter voltage bands. E denotes the generated requirements, D the reference requirements and R the prescribed proportional allocation. In the separate transfer experiment in Table 9, R denotes the role-based form. The files for that experiment are in the [transfer records](../analysis/Formulations/).
+In `paired_requirements.csv`, B denotes the basic form and P the linked form. In the loading tables, `H1` and `H2` identify the lower and higher targets. The suffixes `basic` and `voltage` distinguish the original and tighter voltage bands. E denotes the generated requirements, D the reference requirements and R the prescribed proportional allocation. In the separate transfer experiment in Table 8, R denotes the role-based form. The files for that experiment are in the [transfer records](../analysis/Formulations/).
 
 `True` and `False` denote the recorded result of a check. `certified` denotes an accepted requirement specification; `passed` denotes successful physical verification. Empty cells indicate that a quantity was not reported or a stage was not reached. `no_candidate` means that the local numerical problem produced no candidate; it does not establish global AC infeasibility.
 
 ## Requirement checks
 
-For Table 3, group [model_comparison.csv](model_comparison.csv) by `model`. Count `first_requirements=certified` for formulation fidelity, `first_completion=True` for a verified first candidate from an accepted formulation and `final_completion=True` for completion after any permitted revision. Across the four models these counts are 28, 26 and 29 out of 48. Run 1 in [repeated_runs.csv](repeated_runs.csv) is already included.
+For Table 4, group [model_comparison.csv](model_comparison.csv) by `model`. Count `first_requirements=certified` for formulation fidelity, `first_completion=True` for a verified first candidate from an accepted formulation and `final_completion=True` for completion after any permitted revision. Across the four models these counts are 28, 26 and 29 out of 48. Run 1 in [repeated_runs.csv](repeated_runs.csv) is already included.
 
 In `paired_requirements.csv`, `automatic_semantic` preserves the original automated score, while `semantic` includes an additional equivalence check before numerical construction. This check compares normalized generated and reference constraints under the existing equivalence rules. For the six load-growth responses, loads already required to remain fixed retain their reference Q/P when both active and reactive inputs are fixed. Recognizing this implication under the prescribed tolerances accounts for the differences between the two columns. The generated answers were unchanged.
 
@@ -56,4 +56,3 @@ The paired token comparison uses the five requests for which both expressions pa
 ## Electrical quantities
 
 In `generation_load_values.csv`, generator setting values are per machine, whereas actual generator outputs are aggregate values. Column units distinguish MW, Mvar, p.u., loading percentages, and changes in percentage points.
-

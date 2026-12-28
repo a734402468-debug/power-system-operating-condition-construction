@@ -5,11 +5,11 @@ Run the commands below from the `analysis` directory. They read the archived mod
 | Calculation | Command | Records |
 |---|---|---|
 | Construction outcomes and paired token totals | `python summarize.py` | [Case records](Study/Construction.csv) |
-| Table 9, including unresolved responses | `python Formulations/core_audit.py` | [Transfer requests](Formulations/Transfer_requests.csv) and [evaluation criteria](Formulations/Core_audit.txt) |
+| Table 8, including unresolved responses | `python Formulations/core_audit.py` | [Transfer requests](Formulations/Transfer_requests.csv) and [evaluation criteria](Formulations/Core_audit.txt) |
 | Cross-checks of the sharing rules | `python allocation_comparison.py` | [Allocation comparisons](Allocations/Allocation_comparison.txt) |
 | Voltage sensitivity and margins | `python physical_sensitivity.py` | [Voltage calculations](Allocations/Voltage_sensitivity.txt) |
 
-These four commands use the Python standard library (3.9 or later). The last two regenerate tables in `Allocations/`. For plotted results, install the packages in [requirements.txt](Figure_data/requirements.txt) and run `python Figure_data/plot_cases.py`. The [figure notes](Figure_data/README.md) give the input quantities and units.
+These four commands use the Python standard library (3.9 or later). The last two regenerate tables in `Allocations/`. For plotted results, install the packages in [requirements.txt](Figure_data/requirements.txt) and run `python Figure_data/plot_cases.py`. The [figure notes](Figure_data/README.md) map the archived file names to Figures 3, 4, 5 and 7 in the article.
 
 ## Comparing allocations
 
@@ -17,17 +17,17 @@ The common checks cover group changes, total active demand, fixed inputs, load p
 
 ## Numerical resolution
 
-For Cases 13–15, the signed transfer errors in watts in Table 7 are $10^6(\Delta P_A+D)$ and $10^6(\Delta P_B-D)$, with active power in MW. Table 8 gives $10^6(1-\alpha_i)$ for the commanded reductions and $10^6J$ for the objective. The percentage change in the objective uses unrounded values. For Case 19, the Line 2 increment uses the candidate and reference flows calculated at the same nodal tolerance.
+For Cases 13–15, the signed transfer errors in watts in Table 7 are $10^6(\Delta P_A+D)$ and $10^6(\Delta P_B-D)$, with active power in MW. The [Case 14 comparison](../results/case14_equality_control.md) uses $10^6(1-\alpha_i)$ for the commanded reductions and $10^6J$ for the objective. The percentage change in the objective uses unrounded values. For Case 19, the Line 2 increment uses the candidate and reference flows calculated at the same nodal tolerance.
 
 ## Study
 
 Construction.csv contains 87 independent starts. Cases 1–12 contribute
-48 first runs (Table 3) and 24 further runs of Cases 2, 7 and 11. Cases
-13–18 contribute 12 paired formulations (Table 7). The three joint load
+48 first runs (Table 4) and 24 further runs of Cases 2, 7 and 11. Cases
+13–18 contribute 12 formulations in six pairs (Table 7). The three joint load
 and generation tasks are Cases 19–21. A row is indexed by case,
 configuration, form and run. The column case_key links to the original
 case identifiers. The first run of a repeated case is already included
-in Table 3. Count it once.
+in Table 4. Count it once.
 
 requirements_retained evaluates the first formulation. Code 1 denotes
 agreement, 0 a discrepancy, U an unresolved relation and NA an unavailable
@@ -62,7 +62,10 @@ to both forms before numerical solution. The responses were unchanged.
 
 ## Experimental conditions
 
-The power-flow calculations used DIgSILENT PowerFactory 2025 SP2.
+The matched demand increases, individual adjustment limits, alternative
+reference conditions and reactive power limit tests used DIgSILENT
+PowerFactory 2025 SP2. The earlier 42 allocation configurations and the
+precision tests on five candidates used PowerFactory 15.2.10.0.
 The nominal nodal tolerance was 1 kVA. Section 4.2 specifies the repeated
 calculations at tighter tolerances. An archived measurement is reused
 only for a matching reference, network, controls, calculation settings
@@ -99,9 +102,10 @@ comparison uses only the responses received. The token counts include
 all 16 outputs per form, irrespective of format or correctness.
 Core_audit.txt defines the primary comparison and the additional
 interpretations of MW and free allocation. These checks use the same
-48 responses. Table 9 reports the original scores.
+48 responses. Table 8 gives the original scores and a separate comparison
+with a relaxed format.
 
-## Figure 5
+## Figure 7
 
 regional_inputs.json specifies the affine responses in the order L1–L4.
 A unit factor corresponds to the reference input. The input and voltage
@@ -109,7 +113,7 @@ data describe the local model. The full regional network and proprietary
 simulator are not part of this repository.
 
 Run `python Figure_5/allocation_voltage.py` to recalculate the voltage
-extrema and reproduce Fig. 5. The script writes allocation_voltage.csv
+extrema and reproduce Fig. 7. The directory name Figure_5 is retained for compatibility. The script writes allocation_voltage.csv
 and allocation_voltage.pdf alongside itself. It also reports the loading
 ceiling for L1–L2 and the exchange sensitivities in Case 4. A blank
 extremum indicates that the other constraints remain infeasible after
