@@ -5,11 +5,17 @@ Run the commands below from the `analysis` directory. They read the archived mod
 | Calculation | Command | Records |
 |---|---|---|
 | Construction outcomes and paired token totals | `python summarize.py` | [Case records](Study/Construction.csv) |
-| Table 8, including unresolved responses | `python Formulations/core_audit.py` | [Transfer requests](Formulations/Transfer_requests.csv) and [evaluation criteria](Formulations/Core_audit.txt) |
+| Core requirements in Table 8 and alternative scoring rules | `python Formulations/core_audit.py` | [Transfer requests](Formulations/Transfer_requests.csv) and [evaluation criteria](Formulations/Core_audit.txt) |
 | Cross-checks of the sharing rules | `python allocation_comparison.py` | [Allocation comparisons](Allocations/Allocation_comparison.txt) |
 | Voltage sensitivity and margins | `python physical_sensitivity.py` | [Voltage calculations](Allocations/Voltage_sensitivity.txt) |
+| First attempts and error replays in Table 4 and Section 5.1 | `python Operating_conditions/common_check.py` | [48 first attempts](Operating_conditions/Common_tasks.csv) |
+| Both panels of Table 8 | `python Table_8/check_table8.py` | [Field judgments and denominators](Table_8/README.md) |
+| Table 9, matched demand increases and regional transfers | `python Operating_conditions/check.py` | [Inputs and units](Operating_conditions/README.md) |
+| Cases 5 and 14 with generator reactive power limits | `python Operating_conditions/check_q_limits.py` | [Reference conditions and voltage criteria](Operating_conditions/case5_q_limits.md) |
 
-These four commands use the Python standard library (3.9 or later). The last two regenerate tables in `Allocations/`. For plotted results, install the packages in [requirements.txt](Figure_data/requirements.txt) and run `python Figure_data/plot_cases.py`. The [figure notes](Figure_data/README.md) map the archived file names to Figures 3, 4, 5 and 7 in the article.
+These commands use the Python standard library (3.9 or later). Leave Python assertions enabled. The allocation and physical sensitivity scripts regenerate tables in `Allocations/`.
+
+For Figures 3–7, install the packages in [requirements.txt](Figure_data/requirements.txt) and run `python Figure_data/plot_figures.py`. The [figure notes](Figure_data/README.md) map the source files to each panel and describe the earlier `python Figure_data/plot_cases.py` command.
 
 ## Comparing allocations
 
@@ -112,8 +118,9 @@ A unit factor corresponds to the reference input. The input and voltage
 data describe the local model. The full regional network and proprietary
 simulator are not part of this repository.
 
-Run `python Figure_5/allocation_voltage.py` to recalculate the voltage
-extrema and reproduce Fig. 7. The directory name Figure_5 is retained for compatibility. The script writes allocation_voltage.csv
+Run `python Figure_5/plot_voltage_limits.py` to recalculate all 18 extrema
+and draw Figure 7 in `article_figures/`. Run `python Figure_5/allocation_voltage.py`
+for the earlier layout and a new CSV of the extrema. The directory name Figure_5 is retained for compatibility. The earlier script writes allocation_voltage.csv
 and allocation_voltage.pdf alongside itself. It also reports the loading
 ceiling for L1–L2 and the exchange sensitivities in Case 4. A blank
 extremum indicates that the other constraints remain infeasible after
